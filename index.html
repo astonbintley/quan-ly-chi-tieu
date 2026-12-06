@@ -37,16 +37,14 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
-<!-- ===================================================================== -->
-<!-- 1. MÀN HÌNH CẤU HÌNH SUPABASE (CHỈ HIỆN LẦN ĐẦU NẾU CHƯA NHẬP KEY)     -->
-<!-- ===================================================================== -->
+<!-- 1. MÀN HÌNH CẤU HÌNH SUPABASE -->
 <div id="setupScreen" class="hidden min-h-screen flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-7 fade-in">
     <div class="w-14 h-14 rounded-2xl bg-teal-500/15 text-teal-600 flex items-center justify-center mb-4">
       <i data-lucide="cloud" class="w-7 h-7"></i>
     </div>
     <h1 class="text-2xl font-bold mb-1">Kết nối Cloud Supabase</h1>
-    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Dán 2 thông số từ mục <b>Project Settings → API</b> trên Supabase để đồng bộ dữ liệu đa thiết bị.</p>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Dán 2 thông số từ mục <b>Project Settings</b> trên Supabase để đồng bộ dữ liệu đa thiết bị.</p>
     <div class="space-y-4">
       <div>
         <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Project URL</label>
@@ -63,25 +61,21 @@
   </div>
 </div>
 
-<!-- ===================================================================== -->
-<!-- 2. MÀN HÌNH KHÓA ỨNG DỤNG (PIN / MẬT KHẨU)                            -->
-<!-- ===================================================================== -->
+<!-- 2. MÀN HÌNH KHÓA ỨNG DỤNG -->
 <div id="lockScreen" class="hidden fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4">
   <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-7 text-center shadow-2xl border border-slate-200 dark:border-slate-800 fade-in">
     <div class="w-14 h-14 mx-auto rounded-full bg-teal-500/15 text-teal-600 flex items-center justify-center mb-3">
       <i data-lucide="lock" class="w-7 h-7"></i>
     </div>
     <h2 class="text-xl font-bold" id="lockUserTitle">Ứng dụng đang khóa</h2>
-    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-5" id="lockSubtitle">Nhập mã PIN hoặc mật khẩu mở khóa</p>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-5">Nhập mã PIN hoặc mật khẩu mở khóa</p>
     <input id="unlockInput" type="password" onkeydown="if(event.key==='Enter') verifyAppUnlock()" placeholder="••••••" class="w-full text-center text-2xl tracking-widest px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 mb-3 focus:outline-none focus:ring-2 focus:ring-teal-500" />
     <p id="unlockError" class="text-xs text-rose-500 font-medium mb-3 hidden">Mã xác thực không đúng!</p>
     <button onclick="verifyAppUnlock()" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold">Mở khóa</button>
   </div>
 </div>
 
-<!-- ===================================================================== -->
-<!-- 3. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ GIẢ LẬP (USERNAME + PASSWORD)         -->
-<!-- ===================================================================== -->
+<!-- 3. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
 <div id="authScreen" class="hidden min-h-screen flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-7 fade-in">
     <div class="flex items-center justify-between mb-6">
@@ -102,11 +96,11 @@
     <div class="space-y-4">
       <div>
         <label class="block text-xs font-semibold mb-1">Tên đăng nhập (Username)</label>
-        <input id="authUsername" type="text" placeholder="vd: minhnguyen" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <input id="authUsername" type="text" placeholder="vd: aston" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
       </div>
       <div id="authDisplayNameBox" class="hidden">
         <label class="block text-xs font-semibold mb-1">Tên hiển thị tài khoản</label>
-        <input id="authDisplayName" type="text" placeholder="vd: Nguyễn Văn Minh" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <input id="authDisplayName" type="text" placeholder="vd: Aston" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
       </div>
       <div>
         <label class="block text-xs font-semibold mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
@@ -123,11 +117,8 @@
   </div>
 </div>
 
-<!-- ===================================================================== -->
-<!-- 4. GIAO DIỆN ỨNG DỤNG CHÍNH (RESPONSIVE SIDEBAR + BOTTOM NAV)         -->
-<!-- ===================================================================== -->
+<!-- 4. GIAO DIỆN ỨNG DỤNG CHÍNH -->
 <div id="appShell" class="hidden min-h-screen flex flex-col md:flex-row">
-  <!-- Desktop Sidebar -->
   <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 z-20">
     <div class="flex items-center gap-3 px-2 py-3 mb-4">
       <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold">
@@ -171,9 +162,7 @@
     </div>
   </aside>
 
-  <!-- Main Content Area -->
   <div class="flex-1 md:pl-64 flex flex-col min-h-screen">
-    <!-- Top Header -->
     <header class="sticky top-0 z-10 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span class="font-bold text-base md:text-lg" id="headerTitle">Tổng quan</span>
@@ -191,7 +180,6 @@
       </div>
     </header>
 
-    <!-- Due Reminders Alert Banner -->
     <div id="dueReminderBanner" class="hidden mx-4 mt-3 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 text-sm">
         <i data-lucide="bell-ring" class="w-5 h-5 text-amber-600 shrink-0"></i>
@@ -200,12 +188,9 @@
       <button onclick="document.getElementById('dueReminderBanner').classList.add('hidden')" class="text-xs font-semibold text-amber-700 dark:text-amber-400">Đóng</button>
     </div>
 
-    <!-- Dynamic Tab Views -->
     <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
-
       <!-- TAB 1: DASHBOARD -->
       <section id="tab-dashboard" class="tab-view space-y-5 fade-in">
-        <!-- Time Period Selector -->
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="setPeriod('today')" data-period="today" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Hôm nay</button>
           <button onclick="setPeriod('week')" data-period="week" class="period-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Tuần</button>
@@ -220,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Hero Summary Card -->
         <div class="rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 text-white p-6 shadow-xl">
           <div class="text-xs uppercase tracking-wider text-teal-100 font-medium">Số dư khả dụng (Đã trừ tiền gửi Tiết kiệm)</div>
           <div class="text-3xl md:text-4xl font-bold mt-1 mb-5" id="dashBalance">0 ₫</div>
@@ -240,7 +224,6 @@
           </div>
         </div>
 
-        <!-- 6 Statistics Cards -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
             <div class="text-xs text-slate-500">Chi nhiều nhất</div>
@@ -268,7 +251,6 @@
           </div>
         </div>
 
-        <!-- Charts Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
             <h3 class="font-bold text-sm mb-3">Biến động dòng tiền theo thời gian (Biểu đồ đường)</h3>
@@ -291,12 +273,10 @@
             </div>
             <div class="h-56"><canvas id="pieChart"></canvas></div>
           </div>
-
           <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
             <h3 class="font-bold text-sm mb-3">Top Danh mục chi nhiều nhất</h3>
             <div id="topCategoriesList" class="space-y-2.5 text-sm"></div>
           </div>
-
           <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
             <h3 class="font-bold text-sm mb-3">Top Khoản chi lớn nhất</h3>
             <div id="topExpensesList" class="space-y-2.5 text-sm"></div>
@@ -304,7 +284,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: TRANSACTIONS & MULTI-FILTER SEARCH -->
+      <!-- TAB 2: TRANSACTIONS -->
       <section id="tab-transactions" class="tab-view hidden space-y-4 fade-in">
         <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
           <div class="flex gap-2">
@@ -317,7 +297,6 @@
             </button>
             <button onclick="clearSearchFilters()" class="px-3 py-2.5 rounded-xl text-xs text-rose-500 font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40">Xóa lọc</button>
           </div>
-
           <div id="advancedFilterBox" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
             <input id="fltDay" oninput="renderTransactionsList()" type="number" min="1" max="31" placeholder="Ngày (1-31)" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
             <input id="fltMonth" oninput="renderTransactionsList()" type="number" min="1" max="12" placeholder="Tháng (1-12)" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
@@ -336,12 +315,11 @@
             </select>
           </div>
         </div>
-
         <div class="flex items-center justify-between text-xs font-semibold px-1" id="filteredSummaryBar"></div>
         <div id="transactionsListContainer" class="space-y-2.5"></div>
       </section>
 
-      <!-- TAB 3: BUDGETS (WITH MONTHLY ROLLOVER) -->
+      <!-- TAB 3: BUDGETS -->
       <section id="tab-budgets" class="tab-view hidden space-y-4 fade-in">
         <div class="bg-teal-500/10 border border-teal-500/25 rounded-2xl p-3.5 text-xs flex items-center justify-between gap-3">
           <span>💡 Phần ngân sách chưa dùng hết của tháng trước được <b>tự động cộng dồn</b> vào hạn mức tháng này.</span>
@@ -350,7 +328,7 @@
         <div id="budgetsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 4: SAVINGS GOALS -->
+      <!-- TAB 4: SAVINGS -->
       <section id="tab-savings" class="tab-view hidden space-y-4 fade-in">
         <div class="bg-teal-500/10 border border-teal-500/25 rounded-2xl p-3.5 text-xs flex items-center justify-between gap-3">
           <span>🎯 Khi <b>Nạp tiền</b> vào mục tiêu tiết kiệm, số tiền sẽ <b>tự động trừ khỏi Số dư chính</b>.</span>
@@ -359,9 +337,8 @@
         <div id="savingsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 5: SETTINGS & EXTENSIONS -->
+      <!-- TAB 5: SETTINGS -->
       <section id="tab-settings" class="tab-view hidden space-y-5 fade-in">
-        <!-- Account Info -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
           <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="user-cog" class="w-5 h-5 text-teal-600"></i> Tài khoản & Bảo mật</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -382,7 +359,6 @@
           </div>
         </div>
 
-        <!-- Category Management -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="tags" class="w-5 h-5 text-teal-600"></i> Quản lý Danh mục Thu & Chi</h3>
@@ -400,7 +376,6 @@
           </div>
         </div>
 
-        <!-- Reminders Management -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="bell" class="w-5 h-5 text-teal-600"></i> Thông báo Nhắc nhở</h3>
@@ -409,7 +384,6 @@
           <div id="remindersManageList" class="space-y-2"></div>
         </div>
 
-        <!-- Cloud Snapshot Backup & Restore -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="database-backup" class="w-5 h-5 text-teal-600"></i> Sao lưu & Khôi phục Cloud (Snapshot)</h3>
@@ -418,7 +392,6 @@
           <div id="snapshotsList" class="space-y-2"></div>
         </div>
 
-        <!-- Import & Export -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
           <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-5 h-5 text-teal-600"></i> Xuất & Nhập Dữ liệu</h3>
           <div class="flex flex-wrap gap-2.5">
@@ -442,7 +415,6 @@
     </main>
   </div>
 
-  <!-- Mobile Floating Action Button & Bottom Nav -->
   <button onclick="openTxModal()" class="md:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-teal-600 text-white shadow-xl flex items-center justify-center">
     <i data-lucide="plus" class="w-7 h-7"></i>
   </button>
@@ -466,9 +438,7 @@
   </nav>
 </div>
 
-<!-- ===================================================================== -->
-<!-- 5. MODAL THÊM / SỬA GIAO DỊCH THU & CHI                               -->
-<!-- ===================================================================== -->
+<!-- 5. MODAL THÊM / SỬA GIAO DỊCH -->
 <div id="txModal" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
   <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 my-auto fade-in">
     <div class="flex items-center justify-between mb-4">
@@ -477,7 +447,6 @@
     </div>
     <input type="hidden" id="txEditId" />
 
-    <!-- Toggle Thu / Chi -->
     <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
       <button type="button" id="btnTypeExpense" onclick="setTxType('EXPENSE')" class="py-2 rounded-lg text-xs font-bold transition">CHI TIÊU</button>
       <button type="button" id="btnTypeIncome" onclick="setTxType('INCOME')" class="py-2 rounded-lg text-xs font-bold transition">THU NHẬP</button>
@@ -486,7 +455,7 @@
     <div class="space-y-3.5">
       <div>
         <label class="block text-xs font-semibold mb-1">Số tiền (VNĐ) *</label>
-        <input id="txAmount" type="number" placeholder="0" class="w-full px-4 py-3 rounded-xl text-xl font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        <input id="txAmount" type="text" inputmode="numeric" placeholder="VD: 500000" class="w-full px-4 py-3 rounded-xl text-xl font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
       </div>
 
       <div>
@@ -536,15 +505,13 @@
 
       <div class="flex gap-2 pt-2">
         <button id="btnDeleteTx" onclick="deleteCurrentTx()" class="hidden px-4 py-3 rounded-xl bg-rose-600/15 text-rose-600 font-semibold text-xs">Xóa</button>
-        <button onclick="saveTransaction()" class="flex-1 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-lg shadow-teal-600/20">Lưu Giao dịch</button>
+        <button id="btnSaveTx" onclick="saveTransaction()" class="flex-1 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-lg shadow-teal-600/20">Lưu Giao dịch</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ===================================================================== -->
-<!-- 6. CÁC MODAL PHỤ (DANH MỤC, NGÂN SÁCH, TIẾT KIỆM, NHẮC NHỞ)            -->
-<!-- ===================================================================== -->
+<!-- 6. MODAL PHỤ -->
 <div id="genericModal" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 fade-in">
     <div class="flex items-center justify-between mb-4">
@@ -556,12 +523,6 @@
 </div>
 
 <script>
-// ============================================================================
-// CẤU HÌNH & KHỞI TẠO SUPABASE
-// ============================================================================
-const DEFAULT_SUPABASE_URL = ""; // Bạn có thể dán sẵn URL vào đây nếu muốn
-const DEFAULT_SUPABASE_ANON_KEY = ""; // Bạn có thể dán sẵn Key vào đây nếu muốn
-
 let sb = null;
 let currentUser = null;
 let userProfile = null;
@@ -587,15 +548,34 @@ let charts = { line: null, bar: null, pie: null };
 const ICON_OPTIONS = ['utensils','coffee','fuel','zap','droplets','wifi','home','graduation-cap','shopping-bag','heart-pulse','plane','users','smile','banknote','gift','store','trending-up','piggy-bank','car','laptop','smartphone','briefcase','music','circle-dot'];
 const COLOR_OPTIONS = ['#e11d48','#ea580c','#d97706','#eab308','#65a30d','#16a34a','#0d9488','#0284c7','#2563eb','#4f46e5','#7c3aed','#db2777','#64748b'];
 
-// ============================================================================
-// KHỞI ĐỘNG ỨNG DỤNG
-// ============================================================================
+const DEFAULT_CATEGORIES_SEED = [
+  { name: 'Lương', type: 'INCOME', icon: 'banknote', color: '#16a34a', is_default: false, sort_order: 1 },
+  { name: 'Thưởng', type: 'INCOME', icon: 'gift', color: '#059669', is_default: false, sort_order: 2 },
+  { name: 'Bán hàng', type: 'INCOME', icon: 'store', color: '#0284c7', is_default: false, sort_order: 3 },
+  { name: 'Đầu tư', type: 'INCOME', icon: 'trending-up', color: '#7c3aed', is_default: false, sort_order: 4 },
+  { name: 'Khác', type: 'INCOME', icon: 'circle-dot', color: '#64748b', is_default: true, sort_order: 99 },
+  { name: 'Ăn uống', type: 'EXPENSE', icon: 'utensils', color: '#ea580c', is_default: false, sort_order: 1 },
+  { name: 'Cafe', type: 'EXPENSE', icon: 'coffee', color: '#92400e', is_default: false, sort_order: 2 },
+  { name: 'Xăng xe', type: 'EXPENSE', icon: 'fuel', color: '#dc2626', is_default: false, sort_order: 3 },
+  { name: 'Điện', type: 'EXPENSE', icon: 'zap', color: '#eab308', is_default: false, sort_order: 4 },
+  { name: 'Nước', type: 'EXPENSE', icon: 'droplets', color: '#0284c7', is_default: false, sort_order: 5 },
+  { name: 'Internet', type: 'EXPENSE', icon: 'wifi', color: '#2563eb', is_default: false, sort_order: 6 },
+  { name: 'Tiền nhà', type: 'EXPENSE', icon: 'home', color: '#4f46e5', is_default: false, sort_order: 7 },
+  { name: 'Học tập', type: 'EXPENSE', icon: 'graduation-cap', color: '#7c3aed', is_default: false, sort_order: 8 },
+  { name: 'Mua sắm', type: 'EXPENSE', icon: 'shopping-bag', color: '#db2777', is_default: false, sort_order: 9 },
+  { name: 'Y tế', type: 'EXPENSE', icon: 'heart-pulse', color: '#e11d48', is_default: false, sort_order: 10 },
+  { name: 'Du lịch', type: 'EXPENSE', icon: 'plane', color: '#0d9488', is_default: false, sort_order: 11 },
+  { name: 'Gia đình', type: 'EXPENSE', icon: 'users', color: '#d97706', is_default: false, sort_order: 12 },
+  { name: 'Bạn bè', type: 'EXPENSE', icon: 'smile', color: '#65a30d', is_default: false, sort_order: 13 },
+  { name: 'Khác', type: 'EXPENSE', icon: 'circle-dot', color: '#64748b', is_default: true, sort_order: 99 }
+];
+
 window.addEventListener('DOMContentLoaded', async () => {
   initTheme();
   lucide.createIcons();
 
-  const url = DEFAULT_SUPABASE_URL || localStorage.getItem('sb_url');
-  const key = DEFAULT_SUPABASE_ANON_KEY || localStorage.getItem('sb_key');
+  const url = localStorage.getItem('sb_url');
+  const key = localStorage.getItem('sb_key');
 
   if (!url || !key) {
     document.getElementById('setupScreen').classList.remove('hidden');
@@ -615,7 +595,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 
 function saveSupabaseConfig() {
-  const url = document.getElementById('cfgUrl').value.trim();
+  const url = document.getElementById('cfgUrl').value.trim().replace(/\/+$/, '');
   const key = document.getElementById('cfgKey').value.trim();
   if (!url.startsWith('http') || key.length < 20) {
     alert('Vui lòng nhập đúng Project URL và Anon Key từ Supabase!');
@@ -632,9 +612,6 @@ function resetSupabaseConfig() {
   location.reload();
 }
 
-// ============================================================================
-// DARK MODE / LIGHT MODE & KHÓA ỨNG DỤNG
-// ============================================================================
 function initTheme() {
   const saved = localStorage.getItem('theme_mode') || 'light';
   document.documentElement.classList.toggle('dark', saved === 'dark');
@@ -665,8 +642,7 @@ function lockNow() {
 
 function verifyAppUnlock() {
   const input = document.getElementById('unlockInput').value;
-  const saved = localStorage.getItem('app_lock_secret');
-  if (input === saved) {
+  if (input === localStorage.getItem('app_lock_secret')) {
     document.getElementById('lockScreen').classList.add('hidden');
     document.getElementById('unlockError').classList.add('hidden');
   } else {
@@ -687,9 +663,6 @@ function disableAppLock() {
   alert('Đã tắt khóa ứng dụng.');
 }
 
-// ============================================================================
-// XÁC THỰC GIẢ LẬP (USERNAME + PASSWORD - KHÔNG OAUTH)
-// ============================================================================
 function toggleAuthMode() {
   isRegisterMode = !isRegisterMode;
   document.getElementById('authTitle').textContent = isRegisterMode ? 'Tạo Tài khoản Mới' : 'Đăng nhập';
@@ -743,7 +716,8 @@ async function handleLogout() {
 async function updateDisplayName() {
   const name = document.getElementById('setDisplayName').value.trim();
   if (!name) return;
-  await sb.from('users').update({ display_name: name }).eq('id', currentUser.id);
+  const { error } = await sb.from('users').update({ display_name: name }).eq('id', currentUser.id);
+  if (error) { alert('Lỗi đổi tên: ' + error.message); return; }
   userProfile.display_name = name;
   document.getElementById('sidebarDisplayName').textContent = name;
   alert('Đã cập nhật tên tài khoản!');
@@ -760,9 +734,6 @@ async function updatePassword() {
   }
 }
 
-// ============================================================================
-// ĐỒNG BỘ REALTIME + BỘ NHỚ ĐỆM TẠM THỜI KHI MẤT MẠNG (OFFLINE CACHE)
-// ============================================================================
 function getSyncQueue() {
   return JSON.parse(localStorage.getItem(`sync_queue_${currentUser.id}`) || '[]');
 }
@@ -803,9 +774,11 @@ async function flushOfflineQueue() {
   for (const item of q) {
     try {
       if (item.action === 'UPSERT') {
-        await sb.from(item.table).upsert(item.payload);
+        const { error } = await sb.from(item.table).upsert(item.payload);
+        if (error) throw error;
       } else if (item.action === 'DELETE') {
-        await sb.from(item.table).delete().eq('id', item.id);
+        const { error } = await sb.from(item.table).delete().eq('id', item.id);
+        if (error) throw error;
       }
     } catch (_) {
       remaining.push(item);
@@ -813,7 +786,6 @@ async function flushOfflineQueue() {
   }
   localStorage.setItem(`sync_queue_${currentUser.id}`, JSON.stringify(remaining));
   updateSyncBadge();
-  await loadAllData();
 }
 
 function subscribeRealtime() {
@@ -824,9 +796,6 @@ function subscribeRealtime() {
     .subscribe();
 }
 
-// ============================================================================
-// TẢI DỮ LIỆU & RENDER TOÀN BỘ ỨNG DỤNG
-// ============================================================================
 async function bootAuthenticatedApp() {
   document.getElementById('appShell').classList.remove('hidden');
   await flushOfflineQueue();
@@ -836,12 +805,43 @@ async function bootAuthenticatedApp() {
   switchTab('dashboard');
 }
 
+// Tự động khởi tạo hồ sơ & 19 danh mục nếu tài khoản mới chưa có trên Cloud
+async function ensureUserBootstrapped(uData, cData) {
+  let profile = uData;
+  let cats = cData || [];
+
+  if (!profile) {
+    const uname = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
+    const dname = currentUser.user_metadata?.display_name || uname;
+    const { data: insertedUser, error: uErr } = await sb
+      .from('users')
+      .upsert({ id: currentUser.id, username: uname, display_name: dname })
+      .select()
+      .single();
+    if (!uErr && insertedUser) profile = insertedUser;
+  }
+
+  if (cats.length === 0) {
+    const rowsToInsert = DEFAULT_CATEGORIES_SEED.map(item => ({
+      ...item,
+      user_id: currentUser.id
+    }));
+    const { data: insertedCats, error: cErr } = await sb
+      .from('categories')
+      .insert(rowsToInsert)
+      .select();
+    if (!cErr && insertedCats) cats = insertedCats;
+  }
+
+  return { profile, cats };
+}
+
 async function loadAllData() {
   const cacheKey = `cache_state_${currentUser.id}`;
   if (navigator.onLine) {
     try {
       const [uRes, cRes, tRes, bRes, gRes, srRes, rRes, snapRes] = await Promise.all([
-        sb.from('users').select('*').eq('id', currentUser.id).single(),
+        sb.from('users').select('*').eq('id', currentUser.id).maybeSingle(),
         sb.from('categories').select('*').eq('user_id', currentUser.id).order('sort_order'),
         sb.from('transactions').select('*').eq('user_id', currentUser.id).eq('is_deleted', false).order('transaction_at', { ascending: false }),
         sb.from('budgets').select('*').eq('user_id', currentUser.id),
@@ -851,9 +851,14 @@ async function loadAllData() {
         sb.from('cloud_snapshots').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false })
       ]);
 
-      userProfile = uRes.data;
+      if (tRes.error) {
+        console.error('Supabase error:', tRes.error);
+      }
+
+      const bootstrapped = await ensureUserBootstrapped(uRes.data, cRes.data);
+      userProfile = bootstrapped.profile;
       state = {
-        categories: cRes.data || [],
+        categories: bootstrapped.cats,
         transactions: tRes.data || [],
         budgets: bRes.data || [],
         savingsGoals: gRes.data || [],
@@ -862,7 +867,7 @@ async function loadAllData() {
         snapshots: snapRes.data || []
       };
       localStorage.setItem(cacheKey, JSON.stringify({ userProfile, state }));
-    } catch (_) {
+    } catch (e) {
       const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
       if (cached) { userProfile = cached.userProfile; state = cached.state; }
     }
@@ -871,9 +876,10 @@ async function loadAllData() {
     if (cached) { userProfile = cached.userProfile; state = cached.state; }
   }
 
-  document.getElementById('sidebarDisplayName').textContent = userProfile?.display_name || 'Tài khoản';
-  document.getElementById('sidebarUsername').textContent = `@${userProfile?.username || ''}`;
-  document.getElementById('setDisplayName').value = userProfile?.display_name || '';
+  const fallbackName = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
+  document.getElementById('sidebarDisplayName').textContent = userProfile?.display_name || fallbackName;
+  document.getElementById('sidebarUsername').textContent = `@${userProfile?.username || fallbackName}`;
+  document.getElementById('setDisplayName').value = userProfile?.display_name || fallbackName;
 
   updateSyncBadge();
   checkDueReminders();
@@ -913,9 +919,6 @@ function switchTab(tab) {
   renderAllViews();
 }
 
-// ============================================================================
-// ĐỊNH DẠNG TIỀN TỆ & THỜI GIAN
-// ============================================================================
 function fmtVnd(num) {
   return new Intl.NumberFormat('vi-VN').format(Math.round(num || 0)) + ' ₫';
 }
@@ -967,9 +970,6 @@ function setPeriod(p) {
   renderDashboard();
 }
 
-// ============================================================================
-// DASHBOARD, BIỂU ĐỒ & THỐNG KÊ CHUYÊN SÂU
-// ============================================================================
 function renderDashboard() {
   document.querySelectorAll('.period-btn').forEach(b => {
     if (b.dataset.period === activePeriod) {
@@ -977,7 +977,6 @@ function renderDashboard() {
     }
   });
 
-  // 1. Số dư khả dụng = Tổng thu toàn thời gian - Tổng chi toàn thời gian - Tiền tiết kiệm ròng
   let lifeInc = 0, lifeExp = 0;
   state.transactions.forEach(t => {
     if (t.type === 'INCOME') lifeInc += Number(t.amount);
@@ -989,7 +988,6 @@ function renderDashboard() {
   });
   const availableBalance = lifeInc - lifeExp - netSaved;
 
-  // 2. Lọc giao dịch theo kỳ đang chọn
   const { start, end } = getPeriodRange();
   const periodTxs = state.transactions.filter(t => {
     const d = new Date(t.transaction_at);
@@ -1029,7 +1027,6 @@ function renderDashboard() {
   document.getElementById('statSaveRate').textContent = `${saveRate}%`;
   document.getElementById('statExpRate').textContent = `${expRate}%`;
 
-  // 3. Top Danh mục & Top Khoản chi
   const catMap = Object.fromEntries(state.categories.map(c => [c.id, c]));
   const sortedCats = Object.entries(catSumsExp).sort((a, b) => b[1] - a[1]).slice(0, 5);
   document.getElementById('topCategoriesList').innerHTML = sortedCats.length === 0
@@ -1070,7 +1067,6 @@ function renderCharts(periodTxs, catSumsExp, catSumsInc, catMap) {
   const isDark = document.documentElement.classList.contains('dark');
   const textColor = isDark ? '#cbd5e1' : '#475569';
 
-  // Nhóm theo ngày/tháng
   const grouped = {};
   [...periodTxs].reverse().forEach(t => {
     const d = new Date(t.transaction_at);
@@ -1137,9 +1133,6 @@ function renderCharts(periodTxs, catSumsExp, catSumsInc, catMap) {
   });
 }
 
-// ============================================================================
-// THÊM / SỬA / XÓA GIAO DỊCH & BỘ LỌC TÌM KIẾM ĐA TIÊU CHÍ
-// ============================================================================
 function openTxModal(tx = null) {
   document.getElementById('txEditId').value = tx ? tx.id : '';
   document.getElementById('txModalTitle').textContent = tx ? 'Chỉnh sửa Giao dịch' : 'Thêm Giao dịch Mới';
@@ -1205,52 +1198,68 @@ function fillGpsLocation() {
 }
 
 async function saveTransaction() {
-  const amount = Number(document.getElementById('txAmount').value);
-  if (!amount || amount <= 0) { alert('Vui lòng nhập số tiền hợp lệ.'); return; }
-
-  const editId = document.getElementById('txEditId').value;
-  const dtVal = document.getElementById('txDateTime').value;
-  const txAt = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
-
-  let receiptUrl = editId ? (state.transactions.find(t => t.id === editId)?.receipt_url || null) : null;
-  const fileInput = document.getElementById('txReceiptFile');
-  if (fileInput.files.length > 0 && navigator.onLine) {
-    const file = fileInput.files[0];
-    const path = `${currentUser.id}/${Date.now()}_${file.name}`;
-    const { error } = await sb.storage.from('receipts').upload(path, file);
-    if (!error) {
-      receiptUrl = sb.storage.from('receipts').getPublicUrl(path).data.publicUrl;
-    }
+  const rawAmt = document.getElementById('txAmount').value.replace(/[^0-9]/g, '');
+  const amount = Number(rawAmt);
+  if (!amount || amount <= 0) {
+    alert('Vui lòng nhập số tiền hợp lệ lớn hơn 0.');
+    return;
   }
 
-  const payload = {
-    id: editId || crypto.randomUUID(),
-    user_id: currentUser.id,
-    category_id: txSelectedCategoryId,
-    type: txModalType,
-    amount,
-    payment_account: document.getElementById('txAccount').value,
-    transaction_at: txAt,
-    note: document.getElementById('txNote').value.trim() || null,
-    related_person: document.getElementById('txPerson').value.trim() || null,
-    location_name: document.getElementById('txLocation').value.trim() || null,
-    receipt_url: receiptUrl,
-    is_deleted: false,
-    updated_at: new Date().toISOString()
-  };
+  const btn = document.getElementById('btnSaveTx');
+  btn.disabled = true;
+  btn.textContent = 'Đang lưu...';
 
-  closeModal('txModal');
+  try {
+    const editId = document.getElementById('txEditId').value;
+    const dtVal = document.getElementById('txDateTime').value;
+    const txAt = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
 
-  if (navigator.onLine) {
-    await sb.from('transactions').upsert(payload);
-    await loadAllData();
-  } else {
-    // Lưu tạm Offline & đồng bộ tự động khi có mạng
-    const idx = state.transactions.findIndex(t => t.id === payload.id);
-    if (idx >= 0) state.transactions[idx] = payload;
-    else state.transactions.unshift(payload);
-    enqueueOfflineOp({ action: 'UPSERT', table: 'transactions', payload });
-    renderAllViews();
+    let receiptUrl = editId ? (state.transactions.find(t => t.id === editId)?.receipt_url || null) : null;
+    const fileInput = document.getElementById('txReceiptFile');
+    if (fileInput.files.length > 0 && navigator.onLine) {
+      const file = fileInput.files[0];
+      const path = `${currentUser.id}/${Date.now()}_${file.name}`;
+      const { error: upErr } = await sb.storage.from('receipts').upload(path, file);
+      if (!upErr) {
+        receiptUrl = sb.storage.from('receipts').getPublicUrl(path).data.publicUrl;
+      }
+    }
+
+    const payload = {
+      id: editId || crypto.randomUUID(),
+      user_id: currentUser.id,
+      category_id: txSelectedCategoryId,
+      type: txModalType,
+      amount,
+      payment_account: document.getElementById('txAccount').value,
+      transaction_at: txAt,
+      note: document.getElementById('txNote').value.trim() || null,
+      related_person: document.getElementById('txPerson').value.trim() || null,
+      location_name: document.getElementById('txLocation').value.trim() || null,
+      receipt_url: receiptUrl,
+      is_deleted: false,
+      updated_at: new Date().toISOString()
+    };
+
+    if (navigator.onLine) {
+      const { error } = await sb.from('transactions').upsert(payload);
+      if (error) {
+        alert('Lỗi lưu dữ liệu lên Cloud: ' + error.message);
+        return;
+      }
+      closeModal('txModal');
+      await loadAllData();
+    } else {
+      closeModal('txModal');
+      const idx = state.transactions.findIndex(t => t.id === payload.id);
+      if (idx >= 0) state.transactions[idx] = payload;
+      else state.transactions.unshift(payload);
+      enqueueOfflineOp({ action: 'UPSERT', table: 'transactions', payload });
+      renderAllViews();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Lưu Giao dịch';
   }
 }
 
@@ -1259,7 +1268,8 @@ async function deleteCurrentTx() {
   if (!editId) return;
   closeModal('txModal');
   if (navigator.onLine) {
-    await sb.from('transactions').update({ is_deleted: true }).eq('id', editId);
+    const { error } = await sb.from('transactions').update({ is_deleted: true }).eq('id', editId);
+    if (error) alert('Lỗi xóa: ' + error.message);
     await loadAllData();
   } else {
     state.transactions = state.transactions.filter(t => t.id !== editId);
@@ -1351,9 +1361,6 @@ function renderTransactionsList() {
   lucide.createIcons();
 }
 
-// ============================================================================
-// NGÂN SÁCH THÁNG & CỘNG DỒN TỪ THÁNG TRƯỚC
-// ============================================================================
 function openBudgetModal() {
   const expCats = state.categories.filter(c => c.type === 'EXPENSE');
   document.getElementById('genericModalTitle').textContent = 'Đặt Ngân sách Tháng';
@@ -1376,7 +1383,6 @@ async function saveBudget() {
   const now = new Date();
   const m = now.getMonth() + 1, y = now.getFullYear();
 
-  // Tính số dư cộng dồn từ tháng trước
   const prevM = m === 1 ? 12 : m - 1;
   const prevY = m === 1 ? y - 1 : y;
   const prevBdg = state.budgets.find(b => b.budget_month === prevM && b.budget_year === prevY && (b.category_id || null) === catId);
@@ -1389,7 +1395,7 @@ async function saveBudget() {
   }
 
   const existing = state.budgets.find(b => b.budget_month === m && b.budget_year === y && (b.category_id || null) === catId);
-  await sb.from('budgets').upsert({
+  const { error } = await sb.from('budgets').upsert({
     id: existing?.id || crypto.randomUUID(),
     user_id: currentUser.id,
     category_id: catId,
@@ -1399,6 +1405,7 @@ async function saveBudget() {
     rollover_amount: rollover,
     alert_threshold: Number(document.getElementById('bdgThreshold').value) || 80
   });
+  if (error) { alert('Lỗi lưu ngân sách: ' + error.message); return; }
   closeModal('genericModal');
   await loadAllData();
 }
@@ -1435,9 +1442,6 @@ function renderBudgets() {
       }).join('');
 }
 
-// ============================================================================
-// MỤC TIÊU TIẾT KIỆM (NẠP TIỀN TRỪ VÀO SỐ DƯ CHÍNH)
-// ============================================================================
 function openGoalModal() {
   document.getElementById('genericModalTitle').textContent = 'Tạo Mục tiêu Tiết kiệm';
   document.getElementById('genericModalBody').innerHTML = `
@@ -1453,13 +1457,14 @@ async function saveGoal() {
   const title = document.getElementById('goalTitle').value.trim();
   const target = Number(document.getElementById('goalTarget').value);
   if (!title || !target || target <= 0) return;
-  await sb.from('savings_goals').insert({
+  const { error } = await sb.from('savings_goals').insert({
     user_id: currentUser.id,
     title,
     target_amount: target,
     current_amount: 0,
     deadline_date: document.getElementById('goalDeadline').value || null
   });
+  if (error) { alert('Lỗi tạo mục tiêu: ' + error.message); return; }
   closeModal('genericModal');
   await loadAllData();
 }
@@ -1487,13 +1492,14 @@ async function executeSavingsTx(goalId, actionType) {
   }
 
   const newCur = actionType === 'DEPOSIT' ? Number(goal.current_amount) + amt : Number(goal.current_amount) - amt;
-  await sb.from('savings_records').insert({
+  const { error } = await sb.from('savings_records').insert({
     user_id: currentUser.id,
     goal_id: goalId,
     action_type: actionType,
     amount: amt,
     note: document.getElementById('savNote').value.trim() || null
   });
+  if (error) { alert('Lỗi giao dịch tiết kiệm: ' + error.message); return; }
   await sb.from('savings_goals').update({ current_amount: newCur, updated_at: new Date().toISOString() }).eq('id', goalId);
   closeModal('genericModal');
   await loadAllData();
@@ -1531,9 +1537,6 @@ function renderSavings() {
       }).join('');
 }
 
-// ============================================================================
-// QUẢN LÝ DANH MỤC (CRUD), NHẮC NHỞ & CLOUD SNAPSHOT
-// ============================================================================
 function openCategoryModal(cat = null) {
   document.getElementById('genericModalTitle').textContent = cat ? 'Sửa Danh mục' : 'Thêm Danh mục Mới';
   const selIcon = cat?.icon || 'tag';
@@ -1565,7 +1568,7 @@ function openCategoryModal(cat = null) {
 async function saveCategory(id) {
   const name = document.getElementById('catName').value.trim();
   if (!name) return;
-  await sb.from('categories').upsert({
+  const { error } = await sb.from('categories').upsert({
     id: id || crypto.randomUUID(),
     user_id: currentUser.id,
     name,
@@ -1574,12 +1577,17 @@ async function saveCategory(id) {
     icon: document.getElementById('catIconVal').value,
     sort_order: 50
   });
+  if (error) { alert('Lỗi lưu danh mục: ' + error.message); return; }
   closeModal('genericModal');
   await loadAllData();
 }
 
 async function deleteCategory(id) {
   if (!confirm('Xóa danh mục này? Các giao dịch cũ sẽ tự động chuyển về mục "Khác".')) return;
+  const fallback = state.categories.find(c => c.is_default);
+  if (fallback) {
+    await sb.from('transactions').update({ category_id: fallback.id }).eq('category_id', id);
+  }
   await sb.from('categories').delete().eq('id', id);
   await loadAllData();
 }
@@ -1705,9 +1713,6 @@ function renderSettingsLists() {
       </div>`).join('');
 }
 
-// ============================================================================
-// XUẤT DỮ LIỆU (PDF, EXCEL, CSV) & NHẬP DỮ LIỆU (EXCEL, CSV)
-// ============================================================================
 function buildExportRows() {
   const catMap = Object.fromEntries(state.categories.map(c => [c.id, c]));
   return state.transactions.map(t => ({
@@ -1803,7 +1808,8 @@ function handleImportFile(event) {
 
 async function confirmImportToCloud() {
   if (pendingImportTxs.length === 0) return;
-  await sb.from('transactions').insert(pendingImportTxs);
+  const { error } = await sb.from('transactions').insert(pendingImportTxs);
+  if (error) { alert('Lỗi nhập dữ liệu: ' + error.message); return; }
   pendingImportTxs = [];
   document.getElementById('importPreviewBox').classList.add('hidden');
   await loadAllData();
